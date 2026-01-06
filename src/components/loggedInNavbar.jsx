@@ -5,10 +5,10 @@ function LoggedInNavbar({ logout }) {
         <nav>
             <ul>
                 <li>
-                    <Link to={"/create"}>New Task</Link>
+                    <Link to={"/tasks/create"}>New Task</Link>
                 </li>
                 <li>
-                    <Link to={'/tasks'}>Due Tasks</Link>
+                    <Link to={'/tasks/list'}>Due Tasks</Link>
                 </li>
                 <li onClick={logout}>
                     Log-out

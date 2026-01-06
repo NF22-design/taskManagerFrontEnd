@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import api from "../API/api";
+import api from "../API/api.js";
+import { useParams } from "react-router-dom";
 
-function TaskForm({ mode = "create", initialTask = null }) {
+function TaskForm({ mode , initialTask = null }) {
     const [task, setTask] = useState({
         task_title: '',
         task_details: '',
@@ -9,9 +10,17 @@ function TaskForm({ mode = "create", initialTask = null }) {
         task_ends_on: ''
     });
 
+    function formatDate(date) {
+        return new Date(date).toISOString().slice(0, 16);
+    }
+
     useEffect(() => {
         if (mode === "update" && initialTask) {
-            setTask(initialTask);
+            setTask({
+                ...initialTask,
+                task_starts_on: formatDate(initialTask.task_starts_on),
+                task_ends_on: formatDate(initialTask.task_ends_on)
+            });
         }
     }, [mode, initialTask]);
 
@@ -30,8 +39,15 @@ function TaskForm({ mode = "create", initialTask = null }) {
             if (mode === "create") {
                 await api.post("/tasks", task);
                 alert("Task created successfully");
-            } else {
-                await api.put(`/tasks/${task._id}`, task);
+            } else if (mode === "edit") {
+                const { id } = useParams();
+                try {
+                    const res = await api.get(`/tasks/${id}`);
+                    setTask(res.data);
+                } catch (error) {
+                    console.log(error);
+                }
+                await api.put(`/tasks/${task.id}`, task);
                 alert("Task updated successfully");
             }
         } catch (error) {
@@ -57,6 +73,7 @@ function TaskForm({ mode = "create", initialTask = null }) {
             <input
                 type="text"
                 name="task_title"
+                placeholder="Task title"
                 value={task.task_title}
                 onChange={handleTaskChange}
             />
@@ -65,6 +82,7 @@ function TaskForm({ mode = "create", initialTask = null }) {
             <input
                 type="text"
                 name="task_details"
+                placeholder="Task details"
                 value={task.task_details}
                 onChange={handleTaskChange}
             />
@@ -73,6 +91,7 @@ function TaskForm({ mode = "create", initialTask = null }) {
             <input
                 type="datetime-local"
                 name="task_starts_on"
+                placeholder="Starts"
                 value={task.task_starts_on}
                 onChange={handleTaskChange}
             />
@@ -81,6 +100,7 @@ function TaskForm({ mode = "create", initialTask = null }) {
             <input
                 type="datetime-local"
                 name="task_ends_on"
+                placeholder="Ends"
                 value={task.task_ends_on}
                 onChange={handleTaskChange}
             />

@@ -1,22 +1,18 @@
 import { useState } from "react";
-import api from "../API/api";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../authentication/authContext";
 
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
     async function handleSubmit(e) {
         e.preventDefault();
         try {
-            const response = await api.post("/user/login", {
-                email,
-                password
-            });
-            const { token, user } = response.data;
-            localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(user));
-            setMessage('Logged in successfully.');
+            await login(email, password);
         } catch (error) {
             if (error.response) {
                 setMessage(error.response.data.message);
@@ -31,6 +27,7 @@ function Login() {
         if (confirm(message)) {
             setEmail('');
             setPassword('');
+            setMessage('');
         }
     }
 

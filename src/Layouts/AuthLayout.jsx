@@ -1,7 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { useAuth } from '../authentication/authContext.jsx'
 import LoggedInNavbar from "../components/loggedInNavbar.jsx";
-import { use } from "react";
 
 function AuthLayout() {
     const { user,  logout} = useAuth();
