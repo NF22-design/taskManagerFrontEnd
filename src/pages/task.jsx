@@ -27,20 +27,30 @@ function Task() {
     return (
         <>
             <LoggedInNavbar />
-            <ul>
-                <li>
-                    Task title: { task.task_title }
-                </li>
-                <li>
-                    Task title: { task.task_details }
-                </li>
-                <li>
-                    Task title: { formatDate(task.task_starts_on) }
-                </li>
-                <li>
-                    Task title: { formatDate(task.task_ends_on) }
-                </li>
-            </ul>
+            <div className="card shadow-sm">
+                <div className="card-header bg-primary text-white">
+                    <h5 className="mb-0">Task Details</h5>
+                </div>
+                <div className="card-body">
+                    <ul className="list-group list-group-flush">
+                        <li className="list-group-item">
+                            <strong>Title:</strong> {task.task_title}
+                        </li>
+
+                        <li className="list-group-item">
+                            <strong>Description:</strong> {task.task_details}
+                        </li>
+
+                        <li className="list-group-item">
+                            <strong>Starts on:</strong> {formatDate(task.task_starts_on)}
+                        </li>
+
+                        <li className="list-group-item">
+                            <strong>Ends on:</strong> {formatDate(task.task_ends_on)}
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </>
     );
 }
